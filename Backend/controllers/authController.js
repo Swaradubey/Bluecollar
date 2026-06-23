@@ -37,9 +37,8 @@ const register = async (req, res) => {
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
-    // User signup always creates a non-admin account
-    const allowedRoles = ['user', 'customer', 'worker'];
-    let userRole = allowedRoles.includes(role) ? role : 'user';
+    // User signup always creates a customer account from this public endpoint
+    const userRole = 'customer';
 
     const user = await User.create({
       name,

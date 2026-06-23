@@ -16,7 +16,6 @@ export default function RegisterPage({ onNavigate, onRegisterSuccess }: Register
     phone: "",
     password: "",
     confirmPassword: "",
-    role: "customer",
   });
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -60,7 +59,7 @@ export default function RegisterPage({ onNavigate, onRegisterSuccess }: Register
         email: formData.email.trim(),
         phone: formData.phone.trim(),
         password: formData.password,
-        role: formData.role,
+        role: "customer",
       });
       setSuccess(res.message || "Account created successfully!");
       setTimeout(() => {
@@ -192,36 +191,6 @@ export default function RegisterPage({ onNavigate, onRegisterSuccess }: Register
               </div>
             </div>
 
-            {/* Role Selection */}
-            <div className="space-y-1.5">
-              <label className="text-sm font-semibold text-[#1F2937]">I want to</label>
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => updateField("role", "customer")}
-                  className={`flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium transition-all border ${
-                    formData.role === "customer"
-                      ? "bg-gradient-to-r from-[#FFF3D6] to-[#FFE9B0] border-[#D4A017] text-[#2A2418] shadow-sm"
-                      : "bg-[#FFFCF5]/50 border-[rgba(212,160,23,0.2)] text-[#6B7280] hover:bg-[#FFF9EB] hover:border-[rgba(212,160,23,0.3)]"
-                  }`}
-                >
-                  <User size={16} />
-                  Customer
-                </button>
-                <button
-                  type="button"
-                  onClick={() => updateField("role", "worker")}
-                  className={`flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium transition-all border ${
-                    formData.role === "worker"
-                      ? "bg-gradient-to-r from-[#FFF3D6] to-[#FFE9B0] border-[#D4A017] text-[#2A2418] shadow-sm"
-                      : "bg-[#FFFCF5]/50 border-[rgba(212,160,23,0.2)] text-[#6B7280] hover:bg-[#FFF9EB] hover:border-[rgba(212,160,23,0.3)]"
-                  }`}
-                >
-                  <UserPlus size={16} />
-                  Worker
-                </button>
-              </div>
-            </div>
 
             {/* Error / Success Messages */}
             {error && (
